@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="immortalchanger" fetch="https://github.com/ImmortalChanger" />
+
+  <!-- Device tree (not in the upstream manifest) -->
+  <project path="device/samsung/ancora"
+           name="android_device_samsung_ancora"
+           remote="immortalchanger"
+           revision="twrp-9.0" />
+
+  <!-- Vendor blobs (not in the upstream manifest) -->
+  <project path="vendor/samsung/ancora"
+           name="android_vendor_samsung_ancora"
+           remote="immortalchanger"
+           revision="cm-12.0" />
+
+  <!-- Kernel (not in the upstream manifest) -->
+  <project path="kernel/samsung/msm7x30-common"
+           name="samsung-kernel-msm7x30"
+           remote="immortalchanger"
+           revision="twrp-9.0" />
+
+  <!-- Override TWRP with the ancora fork -->
+  <remove-project name="android_bootable_recovery" />
+  <project path="bootable/recovery"
+           name="android_bootable_recovery"
+           remote="immortalchanger"
+           revision="twrp-9.0" />
+
+  <!-- Override OmniROM system/core (android_system_core_old) -->
+  <remove-project name="android_system_core_old" />
+  <project path="system/core"
+           name="android_system_core_old"
+           remote="immortalchanger"
+           revision="twrp-9.0" />
+
+  <!-- Override OmniROM system/sepolicy -->
+  <remove-project name="android_system_sepolicy" />
+  <project path="system/sepolicy"
+           name="android_system_sepolicy"
+           remote="immortalchanger"
+           revision="twrp-9.0" />
+</manifest>
