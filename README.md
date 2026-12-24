@@ -166,21 +166,47 @@ heimdall flash --RECOVERY out/target/product/ancora/recovery.img
 After flashing, boot to recovery and verify in the Mount screen that
 `/system`, `/cache` and `/data` show the expected sizes.
 
-## Known limitations
+## What's not included (and what it means for you)
 
-The following were removed from the ramdisk to fit the 7.5 MiB recovery
-partition:
+The Galaxy W's recovery partition is only 7.5 MB, and a full TWRP 9.0 build is
+much bigger than that. Even compressed, it doesn't fit unless some optional
+extras are left out. Everything you need for flashing ROMs, backing up and
+restoring, and adb sideload is still there — these are the extras that were
+cut:
 
-- f2fs tools (`mkfs.f2fs`, `fsck.f2fs`, `sload.f2fs`) — system/data are ext4
-- exFAT support
-- MTP support
-- Python, bash, nano, tzdata
+**No MTP**
+- Recovery can't share the SD card or internal storage with your PC over MTP.
+- Use `adb push` / `adb pull` or `adb sideload` instead.
 
-Also:
+**No exFAT**
+- SD cards formatted as exFAT won't mount. Use FAT32 (vfat).
 
-- No `/misc` entry in `twrp.fstab`; TWRP logs `no misc device set` (harmless on
-  this Samsung device, which has no misc partition).
-- The recovery domain is permissive.
+**No f2fs tools**
+- Recovery can't format or repair f2fs partitions. Not a problem in practice —
+  this phone's system, cache and data are ext4.
+
+**No Python, bash or nano**
+- The built-in terminal uses `/sbin/sh` (mksh). There is no text editor in
+  recovery, and no Python interpreter for add-on scripts.
+
+**No timezone data**
+- Timezone selection in TWRP's settings is limited.
+
+**No screenshot support (fb2png)**
+- You can't take a screenshot from within TWRP.
+
+**No UBSan or HIDL/VINTF libraries**
+- Internal build extras that aren't used on this device. Nothing you can see or
+  use in the UI is affected.
+
+Other notes:
+
+- Zip signature verification is off by default. Leave it off — custom ROM zips
+  are usually unsigned.
+- TWRP logs `no misc device set` at startup. This is harmless: the Galaxy W has
+  no `/misc` partition.
+- SELinux runs in permissive mode in recovery, so a few SELinux denials may
+  show up in the recovery log; they don't stop anything.
 
 ## Credits
 
