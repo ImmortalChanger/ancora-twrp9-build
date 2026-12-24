@@ -4,6 +4,8 @@ Build instructions and local manifest for porting TWRP **3.7.0_9-0** (Android 9 
 OmniROM `twrp-9.0` manifest) to the Samsung Galaxy W **GT-I8150** (codename
 `ancora`), running the original **3.4.107** msm7x30 kernel.
 
+This file was written by DeepSeek.
+
 ## Device
 
 | | |
