@@ -1,10 +1,10 @@
-# TWRP 9.0 for Samsung Galaxy W (GT-I8150 / ancora)
+# TWRP 3.7.0_9.0 for Samsung Galaxy W (GT-I8150 / ancora)
 
 Build instructions and local manifest for porting TWRP **3.7.0_9-0** (Android 9 /
 OmniROM `twrp-9.0` manifest) to the Samsung Galaxy W **GT-I8150** (codename
 `ancora`), running the **3.4.107** msm7x30 kernel.
 
-This file was written by DeepSeek.
+This file was written by DeepSeek, with small edits by me.
 
 ## Device
 
@@ -135,6 +135,8 @@ Why these are needed:
   a reboot to bootloader (download mode) before the TWRP service starts; the
   `system/core` patch checks for the file and skips tuning when absent.
 
+Note: `TARGET_CPU_VARIANT` in **BoardConfig.mk** is set to `cortex-a8`. The `scorpion` variant is obsolete and **mka** will complain about that, but the Scorpion cores are similar to the Cortex-A8, so that's what we use.
+
 ## Recovery image
 
 - TWRP version: `3.7.0_9-0`
@@ -159,7 +161,7 @@ Why these are needed:
 ## Flashing
 
 Flash `out/target/product/ancora/recovery.img` to the recovery partition, e.g.
-with Odin (PDA/AP slot) or:
+with Odin (PDA/AP slot, make sure it's in the correct format) or:
 
 ```bash
 heimdall flash --RECOVERY out/target/product/ancora/recovery.img
