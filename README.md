@@ -13,7 +13,7 @@ This file was written by DeepSeek, with small edits by me.
 | Model | Samsung Galaxy W GT-I8150 |
 | Codename | ancora |
 | SoC | Qualcomm Snapdragon MSM8255T (msm7x30) |
-| CPU | Single-core 1.4 GHz Cortex-A8 |
+| CPU | Single-core 1.4 GHz Scorpion (similar to the Cortex-A8) |
 | RAM | 512 MB |
 | Display | 480 x 800 |
 | Recovery partition | 7,864,320 bytes (7.5 MiB) |
